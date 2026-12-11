@@ -1,0 +1,25 @@
+Acme Corp - Remote Work Policy
+Effective date: January 1, 2026 | Version 1.2 | Internal use only
+
+1. Purpose
+This policy explains how Acme Corp employees may work remotely, claim expenses, and use paid time off. Managers must apply these rules consistently across teams.
+
+2. Eligibility
+Full-time employees who have completed onboarding may work remotely up to 4 days per week. At least 1 in-office day per week is required unless a manager approves a temporary exception in writing.
+
+3. Paid Time Off (PTO)
+Full-time employees receive 20 days of PTO per calendar year. Unused PTO does not roll over past March 31 of the following year. PTO requests of 3 or more consecutive days require manager approval at least two weeks in advance.
+
+4. Expense Limits
+Remote workers may expense home-office supplies. Purchases under $75 do not require a receipt. Purchases of $75 or more require an itemized receipt attached in the expense tool. Monthly internet stipend is $50, paid with payroll.
+
+5. Office Directory
+Austin HQ - Wi-Fi: Acme-Austin - Guest password: Welcome2026! - Core hours: 10:00-16:00 CT
+Chicago Hub - Wi-Fi: Acme-CHI - Guest password: LakeShore#88 - Core hours: 10:00-16:00 CT
+Remote-only - Wi-Fi: N/A - Guest password: N/A - Core hours overlap: 11:00-15:00 CT
+
+6. Security
+Company laptops must use full-disk encryption and the company VPN when accessing internal tools. Sharing guest Wi-Fi passwords outside Acme is prohibited. Lost devices must be reported to IT within 4 hours.
+
+7. Questions
+Policy questions go to people@acme.example. IT security incidents go to security@acme.example.

@@ -731,7 +731,7 @@ export default function AppPage() {
                     </p>
                     <Link
                       href="/app/documents"
-                      className="mt-7 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-medium text-[var(--on-accent)]"
+                      className="btn-accent mt-7 px-5 py-3 text-sm"
                     >
                       <IconDocs />
                       Open documents
@@ -886,7 +886,7 @@ export default function AppPage() {
                     </button>
                     <Link
                       href="/app/documents"
-                      className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)] px-3 py-1.5 text-xs font-medium text-[var(--on-accent)] hover:brightness-95"
+                      className="btn-accent ml-auto gap-1.5 px-3 py-1.5 text-xs"
                     >
                       <IconDocs className="h-3.5 w-3.5" />
                       Manage files
@@ -903,7 +903,7 @@ export default function AppPage() {
                   </p>
                   <Link
                     href="/app/documents"
-                    className="mt-3 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--on-accent)]"
+                    className="btn-accent mt-3 px-4 py-2 text-sm"
                   >
                     <IconUpload />
                     Go to Documents
@@ -944,7 +944,7 @@ export default function AppPage() {
                       <button
                         type="submit"
                         disabled={busy || !question.trim() || !selectedReadyIds.length}
-                        className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--on-accent)] transition hover:brightness-95 disabled:opacity-40"
+                        className="btn-accent px-4 py-2 text-sm disabled:opacity-40"
                       >
                         {busy ? <IconSpinner /> : <IconSend />}
                         {busy ? "Thinking…" : "Send"}

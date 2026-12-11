@@ -121,6 +121,8 @@ export default function DocumentsPage() {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const refresh = useCallback(async () => {
     if (!token) return;
@@ -190,14 +192,17 @@ export default function DocumentsPage() {
 
   async function onDelete(documentId: string) {
     if (!token) return;
-    if (!window.confirm("Delete this document and all indexed content?")) return;
     setError(null);
+    setDeletingId(documentId);
     try {
       await deleteDocument(token, documentId);
+      setConfirmDeleteId(null);
       await refresh();
       flash("Document deleted.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Delete failed");
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -248,7 +253,7 @@ export default function DocumentsPage() {
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={uploading}
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--on-accent)] disabled:opacity-60"
+            className="btn-accent px-4 py-2 text-sm disabled:opacity-60"
           >
             {uploading ? <IconSpinner /> : <IconUpload />}
             {uploading ? "Uploading…" : "Upload document"}
@@ -295,7 +300,7 @@ export default function DocumentsPage() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-medium text-[var(--on-accent)]"
+              className="btn-accent mt-6 px-5 py-3 text-sm"
             >
               <IconUpload />
               Upload your first document
@@ -331,11 +336,12 @@ export default function DocumentsPage() {
                       <p className="mt-1 text-sm text-[var(--danger)]">{doc.error_message}</p>
                     ) : null}
                   </div>
-                  <div className="flex gap-2">
+                  <div className="relative flex gap-2">
                     <button
                       type="button"
                       title="Replace file"
                       onClick={() => {
+                        setConfirmDeleteId(null);
                         setReplaceTargetId(doc.id);
                         replaceInputRef.current?.click();
                       }}
@@ -347,12 +353,47 @@ export default function DocumentsPage() {
                     <button
                       type="button"
                       title="Delete file"
-                      onClick={() => void onDelete(doc.id)}
+                      aria-expanded={confirmDeleteId === doc.id}
+                      onClick={() =>
+                        setConfirmDeleteId((current) =>
+                          current === doc.id ? null : doc.id,
+                        )
+                      }
                       className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] px-3 py-1.5 text-sm text-[var(--danger)]"
                     >
                       <IconTrash className="h-3.5 w-3.5" />
                       Delete
                     </button>
+                    {confirmDeleteId === doc.id ? (
+                      <div
+                        role="dialog"
+                        aria-label="Confirm delete"
+                        className="absolute right-0 top-full z-20 mt-2 w-64 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-3 shadow-[var(--shadow)]"
+                      >
+                        <p className="text-sm text-[var(--ink)]">
+                          Delete this document and all indexed content?
+                        </p>
+                        <div className="mt-3 flex justify-end gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(null)}
+                            disabled={deletingId === doc.id}
+                            className="rounded-full border border-[var(--line)] px-3 py-1.5 text-sm"
+                          >
+                            Cancel
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void onDelete(doc.id)}
+                            disabled={deletingId === doc.id}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--danger)] px-3 py-1.5 text-sm font-medium text-white disabled:opacity-60"
+                          >
+                            {deletingId === doc.id ? <IconSpinner /> : null}
+                            {deletingId === doc.id ? "Deleting…" : "Delete"}
+                          </button>
+                        </div>
+                      </div>
+                    ) : null}
                   </div>
                 </div>
               </li>

@@ -152,7 +152,7 @@ export default function HomePage() {
             <button
               type="submit"
               disabled={busy || loading || Boolean(success)}
-              className="w-full rounded-2xl bg-[var(--accent)] px-4 py-3 font-medium text-[var(--on-accent)] transition hover:brightness-95 disabled:opacity-60"
+              className="btn-accent w-full rounded-2xl px-4 py-3 disabled:opacity-60"
             >
               {busy
                 ? mode === "signup"

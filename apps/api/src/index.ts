@@ -13,7 +13,13 @@ const app = express();
 app.use(
   cors({
     origin(origin, callback) {
+      // No Origin = same-origin / curl / server-to-server
       if (!origin || config.corsOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+      // Local review: Next may hop ports if 3000 is busy; allow any localhost port
+      if (/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin)) {
         callback(null, true);
         return;
       }

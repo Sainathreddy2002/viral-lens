@@ -66,9 +66,38 @@ body {
   transition: background-color 180ms ease, color 180ms ease;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* One recipe for every primary CTA — beats link `color: inherit` */
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: var(--accent);
+  color: var(--on-accent) !important;
+  font-weight: 500;
+  transition: filter 120ms ease;
+}
+
+.btn-accent.rounded-2xl {
+  border-radius: 1rem;
+}
+
+.btn-accent:hover {
+  filter: brightness(0.95);
+}
+
+.btn-accent:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  filter: none;
 }
 
 button,

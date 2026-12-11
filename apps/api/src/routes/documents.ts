@@ -12,10 +12,11 @@ import {
   replaceDocument,
 } from "../services/documents.js";
 
-fs.mkdirSync(config.uploadDir, { recursive: true });
+const uploadTmpDir = path.join(config.uploadDir, "_tmp");
+fs.mkdirSync(uploadTmpDir, { recursive: true });
 
 const upload = multer({
-  dest: path.join(config.uploadDir, "_tmp"),
+  dest: uploadTmpDir,
   limits: { fileSize: 20 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
     const allowed =
