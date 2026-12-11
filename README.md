@@ -73,6 +73,12 @@ Isolation is enforced in SQL (`user_id`) plus JWT auth. Users cannot retrieve an
 
 **Ship a trustworthy first version, not a feature zoo.** The brief’s early-user quotes are about correctness, privacy, versioning, and deletion — those are the spine.
 
+### The decision I’d defend hardest
+
+**Grounding over fluency.** If retrieval is thin, the product should say it doesn’t know and still show sources — never invent a confident answer.
+
+Chat UIs reward sounding smart; this product has to reward being checkable. That choice drove the rest of the spine: retrieve first, require citations, refuse when similarity is too low or no chunks match, and wipe old chunks on replace so stale text can’t sneak into answers. A fluent hallucinated reply would look better in a demo; a wrong answer is worse than no answer for the users this brief describes.
+
 ### What we built
 
 - Sign up / login
