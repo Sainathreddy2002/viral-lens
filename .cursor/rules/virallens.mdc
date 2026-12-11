@@ -1,0 +1,15 @@
+---
+description: ViralLens take-home product constraints
+alwaysApply: true
+---
+
+# ViralLens
+
+- TypeScript only. Next.js + Tailwind frontend, Express backend.
+- Document answers must be grounded in retrieved chunks with citations.
+- Never invent document content. Prefer "I don't know" over hallucination.
+- Documents are private per user. Always filter by authenticated user id.
+- On document replace, bump version and delete old chunks before re-index.
+- On delete, remove DB rows, chunks, and stored files.
+- Keep secrets out of the repo. Use `.env` / `.env.example` only.
+- Prefer one-command local run over cloud deploy for this submission.
