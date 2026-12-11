@@ -1,0 +1,23 @@
+# Render Blueprint — https://dashboard.render.com/blueprints
+# After create: set GEMINI_API_KEY + CORS_ORIGIN (your frontend URL) in Environment.
+services:
+  - type: web
+    name: virallens-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build -w apps/api
+    startCommand: npm run start -w apps/api
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: DATABASE_PATH
+        value: ./data/virallens.db
+      - key: UPLOAD_DIR
+        value: ./data/uploads
